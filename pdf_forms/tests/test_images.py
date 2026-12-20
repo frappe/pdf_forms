@@ -7,12 +7,12 @@ import base64
 
 import fitz
 import frappe
-from frappe.tests.utils import FrappeTestCase
 from frappe.utils.file_manager import save_file
 
 from pdf_forms.api.adapter import get_json_schema_for_doctype
 from pdf_forms.api.print import build_form_template_pdf, get_preview_values, image_bytes_for
 from pdf_forms.tests._fixtures import make_form_pdf, make_template
+from pdf_forms.tests.utils import FrappeTestCase
 
 WIDGETS = [
 	("SIGN", "Signature", "text", 0, "Helv", 9),

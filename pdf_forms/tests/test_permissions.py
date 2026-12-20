@@ -4,9 +4,9 @@
 is System Manager only. These tests pin that the endpoints ask."""
 
 import frappe
-from frappe.tests.utils import FrappeTestCase
 
 from pdf_forms.tests._fixtures import make_form_pdf, make_template
+from pdf_forms.tests.utils import FrappeTestCase
 
 RESTRICTED = "pdf-forms-restricted@example.com"
 

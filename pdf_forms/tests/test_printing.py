@@ -5,10 +5,10 @@ formatters, style, checkboxes, a repeat page, a manual box, and the preview."""
 
 import fitz
 import frappe
-from frappe.tests.utils import FrappeTestCase
 
 from pdf_forms.api.print import build_form_template_pdf, get_preview_values
 from pdf_forms.tests._fixtures import make_form_pdf, make_template, spans_in
+from pdf_forms.tests.utils import FrappeTestCase
 
 WIDGETS = [
 	("T_FIELD", "Description", "text", 0, "Helv", 9),

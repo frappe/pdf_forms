@@ -7,10 +7,10 @@ import re
 
 import fitz
 import frappe
-from frappe.tests.utils import FrappeTestCase
 
 from pdf_forms.api.print import build_form_template_pdf
 from pdf_forms.tests._fixtures import make_template
+from pdf_forms.tests.utils import FrappeTestCase
 
 CELLS = 8
 PLAIN = fitz.Rect(40, 80, 240, 96)
