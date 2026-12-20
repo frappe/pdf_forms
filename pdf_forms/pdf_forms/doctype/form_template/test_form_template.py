@@ -2,7 +2,8 @@
 # See license.txt
 
 import frappe
-from frappe.tests.utils import FrappeTestCase
+
+from pdf_forms.tests.utils import FrappeTestCase
 
 
 class TestFormTemplate(FrappeTestCase):

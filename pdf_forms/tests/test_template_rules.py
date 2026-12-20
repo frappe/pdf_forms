@@ -3,9 +3,9 @@
 """Rules the Form Template enforces, and the small helpers the printer trusts."""
 
 import frappe
-from frappe.tests.utils import FrappeTestCase
 
 from pdf_forms.tests._fixtures import make_form_pdf, make_template
+from pdf_forms.tests.utils import FrappeTestCase
 
 
 class TestTemplateRules(FrappeTestCase):
