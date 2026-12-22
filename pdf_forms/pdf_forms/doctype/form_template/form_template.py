@@ -13,6 +13,7 @@ from frappe.utils.file_manager import save_file
 from pdf2image import convert_from_path
 
 from pdf_forms.utils.files import template_file_path
+from pdf_forms.utils.print_format import PLACEHOLDER_HTML
 
 
 class FormTemplate(Document):
@@ -132,10 +133,7 @@ class FormTemplate(Document):
 				"custom_format": 1,
 				# Mandatory alongside custom_format, but never rendered: both the
 				# PDF and the print preview come from the uploaded template.
-				"html": (
-					"<!-- Rendered by PDF Forms from the uploaded PDF template. -->"
-					'<div class="text-muted">This print format is generated from a PDF form template.</div>'
-				),
+				"html": PLACEHOLDER_HTML,
 				"doc_type": self.source,
 				"module": module,
 				"form_template": self.name,

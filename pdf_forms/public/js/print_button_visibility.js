@@ -234,6 +234,18 @@
 
 		PrintView.prototype.__pdf_forms_button_patch_applied = true;
 
+		// Newer Frappe sends formats that are not custom to /printpreview, which
+		// renders Jinja and knows nothing of form templates. Keep form templates
+		// on get_print_html below, so the prompts and the PDF preview still apply.
+		// Older Frappe has no such method and is left as it is.
+		const originalRendersViaGenerator = PrintView.prototype.renders_via_generator;
+		if (originalRendersViaGenerator) {
+			PrintView.prototype.renders_via_generator = function (printFormat, ...args) {
+				if (isFormTemplateFormat(printFormat)) return false;
+				return originalRendersViaGenerator.call(this, printFormat, ...args);
+			};
+		}
+
 		const originalGetPrintHtml = PrintView.prototype.get_print_html;
 		PrintView.prototype.get_print_html = function (callback) {
 			const printFormat = this.get_print_format ? this.get_print_format() : null;
