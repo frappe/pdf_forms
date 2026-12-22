@@ -3,6 +3,7 @@
 
 import io
 import json
+import os
 import re
 from typing import Any
 
@@ -78,7 +79,13 @@ def build_form_template_pdf(
 		font_size = 12
 
 	# the uploaded PDF, confined to the site's files directories
-	doc = fitz.open(template_file_path(form_template))
+	path = template_file_path(form_template)
+	if not os.path.exists(path):
+		frappe.throw(
+			_("The PDF of form template {0} is missing from the site. Upload it again.").format(template_id),
+			frappe.DoesNotExistError,
+		)
+	doc = fitz.open(path)
 
 	# Check the repeated images in the form template
 	repeated_images = fetch_repeated_document_template_images(template_id)

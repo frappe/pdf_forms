@@ -141,6 +141,10 @@ after_install = "pdf_forms.setup.after_install"
 # ---------------
 # Hook on document methods and events
 
+doc_events = {
+	"Print Format": {"before_validate": "pdf_forms.utils.print_format.keep_custom_format"},
+}
+
 # doc_events = {
 # 	"*": {
 # 		"on_update": "method",
