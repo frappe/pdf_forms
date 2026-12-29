@@ -49,6 +49,29 @@ def _parse_prompt_data(prompt_data):
 	return {}
 
 
+def _print_data(template_id: str, document, prompt_data) -> dict:
+	"""The data a template prints: the document, plus the template's prompts.
+
+	Prompt values come from the request, so they may only set keys that the
+	template declares as prompts. Without this, a caller could replace a field
+	of the document, for example party_bank_account, and a Jinja lookup such
+	as frappe.db.get_value("Bank Account", party_bank_account, ...) would print
+	a record that the caller cannot read.
+	"""
+	data = document.as_dict()
+	prompts = _parse_prompt_data(prompt_data)
+	if prompts:
+		declared = set(
+			frappe.get_all(
+				"Form Template Prompts",
+				filters={"parent": template_id, "parenttype": "Form Template"},
+				pluck="field_name",
+			)
+		)
+		data.update({key: value for key, value in prompts.items() if key in declared})
+	return data
+
+
 # Guest access mirrors frappe.utils.print_format.download_pdf, which this
 # overrides: the document's own print permission is checked below
 # (validate_print_permission) before anything is rendered, so a guest only
@@ -78,14 +101,15 @@ def download_pdf(
 			pdf_generator=pdf_generator,
 		)
 
-	doc = doc or frappe.get_doc(doctype, name)
+	# Always the saved document: a `doc` sent with the request is the caller's
+	# own data, and the permission check below must judge the real record.
+	doc = frappe.get_doc(doctype, name)
 	validate_print_permission(doc)
-	parsed_prompt_data = _parse_prompt_data(prompt_data)
 
 	with print_language(language):
 		pdf_file = build_form_template_pdf(
 			template_id=template_id,
-			data={**doc.as_dict(), **parsed_prompt_data},
+			data=_print_data(template_id, doc, prompt_data),
 			print_name=f"{name}.pdf",
 		)
 
@@ -157,7 +181,7 @@ def get_page_sizes(template_id: str, document, prompt_data) -> list[tuple[float,
 
 		pdf_bytes = build_form_template_pdf(
 			template_id=template_id,
-			data={**document.as_dict(), **_parse_prompt_data(prompt_data)},
+			data=_print_data(template_id, document, prompt_data),
 		)
 		with fitz.open(stream=pdf_bytes, filetype="pdf") as pdf:
 			return [(page.rect.width, page.rect.height) for page in pdf]
