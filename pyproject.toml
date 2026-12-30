@@ -32,7 +32,7 @@ out_dir = "../pdf_forms/public/documents"
 index_html_path = "../pdf_forms/www/pdf_forms.html"
 
 [tool.bench.frappe-dependencies]
-frappe = ">=16.0.0,<18.0.0"
+frappe = ">=15.0.0,<18.0.0"
 
 [tool.ruff]
 line-length = 110

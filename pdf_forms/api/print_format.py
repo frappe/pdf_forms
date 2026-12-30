@@ -13,6 +13,7 @@ from frappe.www.printview import get_html_and_style as frappe_get_html_and_style
 from frappe.www.printview import get_print_style, validate_print_permission
 
 from pdf_forms.api.print import build_form_template_pdf
+from pdf_forms.utils.compat import frappe_download_pdf_kwargs, get_print_document
 
 
 def _is_print_designer_format(print_format_doc) -> bool:
@@ -91,14 +92,16 @@ def download_pdf(
 	template_id = _get_form_template_id(format)
 	if not template_id:
 		return frappe_download_pdf(
-			doctype=doctype,
-			name=name,
-			format=format,
-			doc=doc,
-			no_letterhead=no_letterhead,
-			language=language,
-			letterhead=letterhead,
-			pdf_generator=pdf_generator,
+			**frappe_download_pdf_kwargs(
+				doctype=doctype,
+				name=name,
+				format=format,
+				doc=doc,
+				no_letterhead=no_letterhead,
+				language=language,
+				letterhead=letterhead,
+				pdf_generator=pdf_generator,
+			)
 		)
 
 	# Always the saved document: a `doc` sent with the request is the caller's
@@ -143,10 +146,7 @@ def get_html_and_style(
 			settings=settings,
 		)
 
-	if isinstance(name, str):
-		document = frappe.get_lazy_doc(doc, name, check_permission=True)
-	else:
-		document = frappe.get_doc(frappe.parse_json(doc), check_permission=True)
+	document = get_print_document(doc, name)
 
 	pdf_params = {
 		"doctype": document.doctype,
